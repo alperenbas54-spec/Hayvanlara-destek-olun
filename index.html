@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbaros İHO - Hayvan Severler Kulübü</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #fdf6e3;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .youtube-btn {
+            background-color: #FF0000;
+            color: white;
+            transition: transform 0.2s;
+        }
+        .youtube-btn:hover {
+            transform: scale(1.05);
+            background-color: #CC0000;
+        }
+        
+        .mission-bg {
+            background-color: #fff9eb;
+            border-radius: 50px;
+        }
+
+        .credit-card {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            border-radius: 20px;
+            color: white;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .animal-card img {
+            transition: transform 0.5s ease;
+        }
+        .animal-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .qr-placeholder {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #eee;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-paw text-orange-500 text-3xl"></i>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold text-orange-600 leading-none">Barbaros İHO</span>
+                    <span class="text-sm text-gray-500 font-medium">Pati Dostları Kulübü</span>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6 font-medium">
+                <a href="#hakkimizda" class="hover:text-orange-500">Hakkımızda</a>
+                <a href="#dostlarimiz" class="hover:text-orange-500">Dostlarımız</a>
+                <a href="#bagis" class="hover:text-orange-500">Destek Ol</a>
+                <button onclick="showShareModal()" class="text-blue-600 font-bold hover:underline"><i class="fas fa-qrcode mr-1"></i>Siteyi Paylaş</button>
+            </div>
+            <button onclick="showModal('Genel Destek')" class="bg-orange-500 text-white px-6 py-2 rounded-full font-bold hover:bg-orange-600 transition shadow-lg">Bağış Yap</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient text-white py-20 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-white/20 inline-block px-4 py-1 rounded-full text-sm font-bold mb-4 backdrop-blur-sm">
+                6 ARKADAŞIN İYİLİK HAREKETİ 🐾
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Takipçimiz Kadar Hayvan Besliyoruz!</h1>
+            <p class="text-xl mb-8 opacity-90">Barbaros İHO'dan 6 arkadaşız! YouTube kanalımızda büyüdükçe daha fazla cana ulaşıyoruz. Hem abone ol hem de mama desteğiyle bu iyilik hareketine katıl.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="https://www.youtube.com/@Tapikcimizkadarhayvanbesliyoru" target="_blank" class="youtube-btn px-8 py-3 rounded-full font-bold shadow-lg flex items-center justify-center">
+                    <i class="fab fa-youtube mr-2"></i> Kanala Abone Ol
+                </a>
+                <button onclick="showShareModal()" class="bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-gray-100 flex items-center justify-center border border-blue-200">
+                    <i class="fas fa-share-alt mr-2"></i> QR Kod ile Paylaş
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dostlarımız Galerisi -->
+    <section id="dostlarimiz" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 text-orange-600">Baktığımız Can Dostlarımız</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                <div class="animal-card bg-orange-50 rounded-3xl overflow-hidden shadow-md card-hover">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=400&q=80" alt="Pamuk" class="w-full h-full object-cover"></div>
+                    <div class="p-4"><h4 class="font-bold text-orange-600">Pamuk</h4></div>
+                </div>
+                <div class="animal-card bg-orange-50 rounded-3xl overflow-hidden shadow-md card-hover">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=80" alt="Çakıl" class="w-full h-full object-cover"></div>
+                    <div class="p-4"><h4 class="font-bold text-orange-600">Çakıl</h4></div>
+                </div>
+                <div class="animal-card bg-orange-50 rounded-3xl overflow-hidden shadow-md card-hover">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=400&q=80" alt="Duman" class="w-full h-full object-cover"></div>
+                    <div class="p-4"><h4 class="font-bold text-orange-600">Duman</h4></div>
+                </div>
+                <div class="animal-card bg-orange-50 rounded-3xl overflow-hidden shadow-md card-hover">
+                    <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=400&q=80" alt="Boncuk" class="w-full h-full object-cover"></div>
+                    <div class="p-4"><h4 class="font-bold text-orange-600">Boncuk</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bağış Seçenekleri -->
+    <section id="bagis" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 font-bold italic text-orange-600">Mama Kumbarasına Katıl</h2>
+            <p class="text-gray-500 mb-12">Bütçenize göre bir seçenek seçerek pati dostlarımıza can olabilirsiniz.</p>
+            
+            <div class="grid-container max-w-6xl mx-auto">
+                <!-- Ekonomik Paketler -->
+                <div class="border-2 border-gray-100 rounded-3xl p-6 hover:border-orange-300 transition bg-white shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl mb-4 block">🥛</span>
+                        <h4 class="font-bold text-lg text-gray-700">Bir Kap Süt</h4>
+                        <p class="text-gray-500 text-sm mb-4 italic">Yavru kedilerimiz için...</p>
+                        <p class="text-3xl font-bold text-orange-500 my-4">15 TL</p>
+                    </div>
+                    <button onclick="showModal('Bir Kap Süt')" class="w-full bg-orange-500 text-white py-2 rounded-xl hover:bg-orange-600 transition font-bold">Destek Ol</button>
+                </div>
+
+                <div class="border-2 border-gray-100 rounded-3xl p-6 hover:border-orange-300 transition bg-white shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl mb-4 block">🐱</span>
+                        <h4 class="font-bold text-lg text-gray-700">Kedi Menüsü</h4>
+                        <p class="text-gray-500 text-sm mb-4 italic">Günlük yaş mama desteği.</p>
+                        <p class="text-3xl font-bold text-orange-500 my-4">25 TL</p>
+                    </div>
+                    <button onclick="showModal('Kedi Menüsü')" class="w-full bg-orange-500 text-white py-2 rounded-xl hover:bg-orange-600 transition font-bold">Destek Ol</button>
+                </div>
+
+                <div class="border-2 border-gray-100 rounded-3xl p-6 hover:border-orange-300 transition bg-white shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl mb-4 block">🐕</span>
+                        <h4 class="font-bold text-lg text-gray-700">Pati Atıştırmalığı</h4>
+                        <p class="text-gray-500 text-sm mb-4 italic">Eğitim ve ödül bisküvisi.</p>
+                        <p class="text-3xl font-bold text-orange-500 my-4">50 TL</p>
+                    </div>
+                    <button onclick="showModal('Pati Atıştırmalığı')" class="w-full bg-orange-500 text-white py-2 rounded-xl hover:bg-orange-600 transition font-bold">Destek Ol</button>
+                </div>
+
+                <!-- Popüler Paketler -->
+                <div class="border-2 border-orange-400 rounded-3xl p-6 bg-orange-50 transform scale-105 shadow-xl flex flex-col justify-between relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-[10px] px-3 py-1 rounded-full font-bold uppercase tracking-widest">En Çok Tercih Edilen</div>
+                    <div>
+                        <span class="text-4xl mb-4 block">🐶</span>
+                        <h4 class="font-bold text-lg text-orange-700">Köpek Ziyafeti</h4>
+                        <p class="text-gray-600 text-sm mb-4 italic">Büyük bir kap dolusu kuru mama.</p>
+                        <p class="text-3xl font-bold text-orange-600 my-4">150 TL</p>
+                    </div>
+                    <button onclick="showModal('Köpek Ziyafeti')" class="w-full bg-orange-600 text-white py-2 rounded-xl hover:bg-orange-700 transition font-bold">Destek Ol</button>
+                </div>
+
+                <div class="border-2 border-gray-100 rounded-3xl p-6 hover:border-orange-300 transition bg-white shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl mb-4 block">🏠</span>
+                        <h4 class="font-bold text-lg text-gray-700">Barınak Paketi</h4>
+                        <p class="text-gray-500 text-sm mb-4 italic">Battaniye ve temizlik desteği.</p>
+                        <p class="text-3xl font-bold text-orange-500 my-4">300 TL</p>
+                    </div>
+                    <button onclick="showModal('Barınak Paketi')" class="w-full bg-orange-500 text-white py-2 rounded-xl hover:bg-orange-600 transition font-bold">Destek Ol</button>
+                </div>
+
+                <div class="border-2 border-gray-100 rounded-3xl p-6 hover:border-orange-300 transition bg-white shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-4xl mb-4 block">📦</span>
+                        <h4 class="font-bold text-lg text-gray-700">Büyük Çuval</h4>
+                        <p class="text-gray-500 text-sm mb-4 italic">15KG dev tasarruf paketi.</p>
+                        <p class="text-3xl font-bold text-orange-500 my-4">750 TL</p>
+                    </div>
+                    <button onclick="showModal('Büyük Çuval')" class="w-full bg-orange-500 text-white py-2 rounded-xl hover:bg-orange-600 transition font-bold">Destek Ol</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 text-center">
+        <p class="text-xl font-bold text-orange-500 mb-2">Barbaros İHO Pati Dostları</p>
+        <p class="text-gray-400 mb-6">6 Arkadaşın Hayvan Severler Kulübü</p>
+        <div class="flex justify-center space-x-6 text-3xl">
+            <a href="https://www.youtube.com/@Tapikcimizkadarhayvanbesliyoru" target="_blank" class="hover:text-red-500 transition"><i class="fab fa-youtube"></i></a>
+            <button onclick="showShareModal()" class="hover:text-blue-400 transition"><i class="fas fa-qrcode"></i></button>
+        </div>
+    </footer>
+
+    <!-- Bağış Modalı -->
+    <div id="donateModal" class="modal">
+        <div class="bg-white p-8 rounded-3xl max-w-md w-full mx-4 relative border-t-8 border-orange-500">
+            <button onclick="hideModal()" class="absolute top-4 right-4 text-gray-400"><i class="fas fa-times"></i></button>
+            <h3 class="text-2xl font-bold mb-4 text-center">Nasıl Destek Olursunuz?</h3>
+            <p id="selectedPackageText" class="text-center text-orange-600 font-bold mb-4 italic"></p>
+            <div class="credit-card mb-6 text-center">
+                <div class="text-sm font-bold uppercase mb-4 tracking-widest">HAYAT PAY</div>
+                <div class="text-xl font-mono tracking-[4px] mb-4">5356 1696 6527 1229</div>
+                <div class="text-[10px] opacity-80 uppercase font-bold">PATİ DOSTLARI 6 KULÜBÜ</div>
+            </div>
+            <form id="donateForm" class="space-y-4">
+                <p class="text-xs text-gray-500 text-center">Gönderim yaptıktan sonra adınızı bildirin, videoda teşekkür edelim!</p>
+                <input type="text" required placeholder="Adınız Soyadınız" class="w-full px-4 py-3 border rounded-xl outline-none focus:ring-2 focus:ring-orange-300">
+                <button type="submit" class="w-full bg-orange-500 text-white py-3 rounded-xl font-bold hover:bg-orange-600 shadow-lg">Bildirimi Gönder</button>
+            </form>
+            <div id="successMsg" class="hidden mt-4 text-green-600 font-bold text-center">Bildiriminiz alındı! 🐾</div>
+        </div>
+    </div>
+
+    <!-- Paylaş Modalı -->
+    <div id="shareModal" class="modal">
+        <div class="bg-white p-8 rounded-3xl max-w-sm w-full mx-4 relative text-center border-t-8 border-blue-500">
+            <button onclick="hideShareModal()" class="absolute top-4 right-4 text-gray-400"><i class="fas fa-times"></i></button>
+            <h3 class="text-2xl font-bold mb-6 text-gray-800">Siteyi Paylaş</h3>
+            
+            <div class="flex justify-center mb-6">
+                <div class="qr-placeholder shadow-lg">
+                    <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.youtube.com/@Tapikcimizkadarhayvanbesliyoru" alt="QR Kod" class="w-40 h-40">
+                </div>
+            </div>
+            
+            <p class="text-sm text-gray-500 mb-4 italic">Arkadaşlarına bu linki göndererek destek toplayabilirsin!</p>
+            
+            <div class="flex items-center bg-gray-100 p-3 rounded-xl mb-4">
+                <input id="shareLinkInput" readonly value="https://www.youtube.com/@Tapikcimizkadarhayvanbesliyoru" class="bg-transparent border-none outline-none text-xs flex-grow font-mono">
+                <button onclick="copyLink()" class="bg-blue-500 text-white px-3 py-1 rounded-lg text-xs font-bold hover:bg-blue-600 transition">Kopyala</button>
+            </div>
+            
+            <div id="copyAlert" class="hidden text-green-600 font-bold text-xs">Bağlantı Kopyalandı! ✨</div>
+        </div>
+    </div>
+
+    <script>
+        const GERCEK_SITE_LINKI = "https://www.youtube.com/@Tapikcimizkadarhayvanbesliyoru";
+
+        function showModal(packageName) {
+            document.getElementById('selectedPackageText').innerText = packageName + " desteği seçildi 🐾";
+            document.getElementById('donateModal').style.display = 'flex';
+        }
+        function hideModal() {
+            document.getElementById('donateModal').style.display = 'none';
+            document.getElementById('successMsg').classList.add('hidden');
+            document.getElementById('donateForm').style.display = 'block';
+        }
+        function showShareModal() {
+            document.getElementById('shareModal').style.display = 'flex';
+        }
+        function hideShareModal() {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+        function copyLink() {
+            const link = document.getElementById('shareLinkInput');
+            link.select();
+            document.execCommand('copy');
+            const alert = document.getElementById('copyAlert');
+            alert.classList.remove('hidden');
+            setTimeout(() => alert.classList.add('hidden'), 2000);
+        }
+        
+        document.getElementById('donateForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('successMsg').classList.remove('hidden');
+            this.style.display = 'none';
+            setTimeout(hideModal, 2500);
+        };
+
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                hideModal();
+                hideShareModal();
+            }
+        }
+    </script>
+</body>
+</html>
